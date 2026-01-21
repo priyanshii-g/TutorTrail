@@ -1,0 +1,45 @@
+<% layout("layouts/boilerplate.ejs") %>
+<h1><%=course.title%></h1>
+<% if (course.images && course.images.length) { %>
+<div id="courseSlideShow" class="carousel slide custom-carousel" data-bs-ride="carousel">
+
+  <div class="carousel-indicators">
+    <% for (let i = 0; i < course.images.length; i++) { %>
+      <button type="button" data-bs-target="#courseSlideShow" data-bs-slide-to="<%= i %>"
+        class="<%= i === 0 ? 'active' : '' %>" aria-current="<%= i === 0 ? 'true' : 'false' %>"
+        aria-label="Slide <%= i + 1 %>"></button>
+    <% } %>
+  </div>
+
+  <div class="carousel-inner">
+    <% for (let i = 0; i < course.images.length; i++) { %>
+      <div class="carousel-item <%= i === 0 ? 'active' : '' %>">
+        <img src="<%= course.images[i] %>" class="d-block w-100" alt="course image">
+      </div>
+    <% } %>
+  </div>
+
+  <button class="carousel-control-prev" type="button" data-bs-target="#courseSlideShow" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#courseSlideShow" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+<% } %>
+
+
+<!--course instructor right aligned, small-->
+<p><%=course.description%></p>
+<p>Category:<%=course.category%></p>
+<p>Fees:&#8377;<%=course.fees.toLocaleString("en-IN")%></p>
+<p>Rating: <%=course.averageRating%></p>
+<form method="get" action="/courses/<%=course._id%>/edit">
+  <button class="btn coloredBtn" type="submit">Edit</button>
+</form>
+<form method="post" action="/courses/<%=course._id%>?_method=DELETE">
+  <button type="submit" class="btn btn-outline-light mt-2 uncoloredBtn" id="deleteBtn">Delete</button>
+</form>
+

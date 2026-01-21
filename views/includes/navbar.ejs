@@ -1,0 +1,49 @@
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container-fluid navbar-customizer">
+    <a class="navbar-brand logo" href="/courses">TutorTrail</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse nav-container my-nav-bar" id="navbarSupportedContent">
+      <ul class="navbar-nav mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="/courses">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Link</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Filters
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Location</a></li>
+            <li><a class="dropdown-item" href="#">Mode</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#">Something else here</a></li>
+          </ul>
+        </li>
+      </ul>
+      <form class="d-flex" role="search">
+        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+        <button class="btn btn-outline-dark uncoloredBtn" type="submit">Search</button>
+      </form>
+      <div class="nav-user-container">
+        <div class="add-course me-2"><a href="/courses/new">Add your course</a></div>
+        <%if(!currUser){%>
+          <form method="get" action="/signup">
+            <button class="btn btn-dark coloredBtn me-2" type="submit">Sign Up</button>
+          </form>
+          <form method="get" action="/login">
+            <button type="submit" class="btn btn-outline-dark uncoloredBtn me-2">Login</button>
+          </form>
+        <%} else{%>
+          <form method="get" action="/logout">
+            <button class="btn btn-dark coloredBtn me-2" type="submit">Logout</button>
+          </form>
+        <%}%>
+
+      </div>
+    </div>
+  </div>
+</nav>

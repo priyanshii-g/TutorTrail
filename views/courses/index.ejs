@@ -1,0 +1,80 @@
+<% layout("layouts/boilerplate.ejs") %>
+<style>
+        .box{
+            height:270px;
+            width:360px;
+            color: #3b3c3c;
+            display:flex;
+            flex-direction:column;
+            justify-content:end;
+            align-items:end;
+            border-radius:1rem;
+            margin:5px;
+        }
+        .header-box{
+            text-align:left;
+            height:50px;
+            width:340px;
+            display:flex;
+            flex-direction:column;
+            justify-content:end;
+            margin-bottom:5px;
+            font-weight: 500;
+            font-size: 1.3rem;
+            padding-right:.5rem;
+        }
+        .content{
+            height:180px;
+            width:340px;
+            background-color:white;
+            border-radius:1rem 0 1rem 0;
+            margin:0 2px 2px 0;
+            padding:2px;
+        }
+        .box1{
+            background-color:#F2EFF8;
+        }
+        .box1:hover{
+            border:2px solid #D4CCE8;
+        }
+        .box2{
+            background-color:#FFEDED;
+        }
+        .box2:hover{
+            border:2px solid #FFBABA;
+        }
+        .box3{
+            background-color:#FDFAEB;
+        }
+        .box3:hover{
+            border:2px solid #F9EFBC;
+        }
+        .box4{
+            background-color: #EEFEEF;
+        }
+        .box4:hover{
+            border:2px solid #BEFBC2;
+        }
+        .box5{
+            background-color:#E5F6FD;
+        }
+        .box5:hover{
+            border:2px solid #B5E4FB;
+        }
+</style>
+<div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-3">
+    <%for(let i=0;i<courses.length;i++){%>
+        <a href="/courses/<%=courses[i]._id%>" class="courseCardLink"><div class="box box<%=i%5+1%> ms-2 me-2">
+            <div class="header-box">
+                <b><%=courses[i].title%></b>
+                <i style="font-size:1rem; text-align: right;">-by <%=courses[i].instructor.name%></i>
+            </div>
+            <div class="content">
+                <p><%=courses[i].description%></p>
+                Category:<%=courses[i].category%><br>
+                Fees:&#8377;<%=courses[i].fees.toLocaleString("en-IN")%><br>
+                Rating:<%=courses[i].averageRating%>
+            </div>
+        </div></a>
+    <%}%>
+</div>

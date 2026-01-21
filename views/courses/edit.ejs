@@ -1,0 +1,36 @@
+<%layout("layouts/boilerplate.ejs")%>
+<div class="row mt-3">
+    <div class="col-8 offset-2">
+    <h1>Edit Course</h1><br>
+<form method="post" action="/courses/<%=course._id%>?_method=PUT" class="needs-validation" novalidate>
+    <div class="mb-3">
+        <label for ="title" class="form-label" >Title:</label>
+        <input class="form-control" type="text" name="course[title]" value="<%=course.title%>" required>
+        <div class="valid-feedback">Title looks good!</div>
+    </div>
+    <div class="mb-3"> 
+        <label for ="description" class="form-label">Description:</label>
+        <textarea cols="35" rows="7" class="form-control"  name="course[description]" required><%=course.description%></textarea>
+        <div class="invalid-feedback">Please add a short desciption</div>
+    </div>
+    <div class="mb-3">
+        <label for ="category" class="form-label" >Category:</label>
+        <input class="form-control" type="text" name="course[category]" value="<%=course.category%>" required>
+        <div class="valid-feedback">Please add minimum one category</div>
+    </div>
+    <div class="mb-3" id="image-inputs">
+        <label for="images" class="form-label">Image links:</label>
+        <%for(let image of course.images){%>
+            <input type="text" class="form-control mb-2" name="course[images][]" value="<%=image%>">
+        <%}%>
+        <button type="button" class="btn btn-outline-light mt-2 uncoloredBtn" onclick="addImageInput()">Add More</button>
+    </div>
+    <div class="mb-3">
+        <label for ="fees" class="form-label">Fees:</label>
+        <input type="number" class="form-control"  name="course[fees]" value="<%=course.fees%>" required>
+        <div class="invalid-feedback">Please add a valid fees</div>
+    </div>
+    <button class="btn coloredBtn" type="submit">Add</button>
+</form>
+</div>
+</div>
